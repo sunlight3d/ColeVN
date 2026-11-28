@@ -2,7 +2,10 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
   <title>Dashboard Điều Phối & KPI Vận Tải - Tuần 47/2026</title>
   <!-- Chart.js CDN -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -32,62 +35,73 @@
       --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.03);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
 
-    html, body {
+    html {
       width: 100%;
-      max-width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      width: 100%;
+      max-width: 100vw;
       overflow-x: hidden;
       background-color: var(--navy-50);
       color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.5;
       padding-bottom: 50px;
       -webkit-font-smoothing: antialiased;
+      position: relative;
     }
 
     /* Header */
     .header-bar {
       background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
       color: #ffffff;
-      padding: 18px 24px;
+      padding: 16px 20px;
       box-shadow: var(--shadow-md);
       position: sticky;
       top: 0;
       z-index: 100;
+      width: 100%;
+      max-width: 100vw;
     }
     .header-container {
       max-width: 1400px;
+      width: 100%;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
     .header-title h1 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       font-weight: 700;
       letter-spacing: -0.02em;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
     .header-title p {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: #94a3b8;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
     /* Nav Buttons */
     .header-nav {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
     .nav-btn {
@@ -100,7 +114,7 @@
       text-decoration: none;
       padding: 7px 14px;
       border-radius: 9999px;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       font-weight: 600;
       border: 1px solid rgba(255, 255, 255, 0.22);
       transition: all 0.2s ease;
@@ -122,8 +136,10 @@
     /* Main Container */
     .container {
       max-width: 1400px;
+      width: 100%;
       margin: 20px auto;
       padding: 0 16px;
+      overflow-x: hidden;
     }
 
     /* KPI Cards Grid */
@@ -131,7 +147,9 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+      width: 100%;
+      max-width: 100%;
     }
     .kpi-card {
       background: var(--card-bg);
@@ -143,6 +161,8 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
+      max-width: 100%;
     }
     .kpi-card:hover {
       transform: translateY(-2px);
@@ -155,31 +175,31 @@
       margin-bottom: 8px;
     }
     .kpi-title {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       color: var(--text-muted);
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
     .kpi-icon {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
+      font-size: 1rem;
       flex-shrink: 0;
     }
     .kpi-val {
-      font-size: 1.6rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--navy-900);
       margin-bottom: 4px;
       line-height: 1.2;
     }
     .kpi-sub {
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       display: flex;
       align-items: center;
       gap: 6px;
@@ -189,7 +209,7 @@
       align-items: center;
       padding: 3px 8px;
       border-radius: 6px;
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 600;
       line-height: 1.3;
     }
@@ -198,12 +218,14 @@
     .badge-danger { background: var(--danger-bg); color: #b91c1c; }
     .badge-navy { background: var(--navy-100); color: var(--navy-700); }
 
-    /* Dashboard Layout 2 Columns */
+    /* Dashboard Layout 2 Columns on Desktop, Flex Column on Mobile */
     .dashboard-row {
       display: grid;
       grid-template-columns: 2fr 1fr;
       gap: 18px;
       margin-bottom: 20px;
+      width: 100%;
+      max-width: 100%;
     }
 
     .section-card {
@@ -212,6 +234,10 @@
       padding: 18px 22px;
       box-shadow: var(--shadow-sm);
       border: 1px solid var(--border-color);
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow: hidden; /* KEY TO PREVENT GRID BLOWOUT */
     }
     .section-header {
       display: flex;
@@ -221,9 +247,10 @@
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border-color);
       gap: 10px;
+      flex-wrap: wrap;
     }
     .section-title {
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--navy-800);
       display: flex;
@@ -236,10 +263,10 @@
       display: none;
       align-items: center;
       justify-content: flex-end;
-      gap: 5px;
-      font-size: 0.73rem;
+      gap: 6px;
+      font-size: 0.74rem;
       color: #64748b;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
       font-weight: 500;
     }
     .swipe-icon-animated {
@@ -254,11 +281,14 @@
     /* Tables */
     .table-responsive {
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       border: 1px solid var(--border-color);
       border-radius: 8px;
       background: #ffffff;
+      display: block;
     }
     table {
       width: 100%;
@@ -267,10 +297,10 @@
       text-align: left;
     }
     .table-route table {
-      min-width: 660px;
+      min-width: 600px;
     }
     .table-debit table {
-      min-width: 720px;
+      min-width: 660px;
     }
     th {
       background-color: var(--navy-50);
@@ -295,11 +325,18 @@
     /* Chart Container */
     .chart-container {
       position: relative;
-      height: 240px;
+      height: 220px;
       width: 100%;
+      max-width: 100%;
+      min-width: 0;
       display: flex;
       justify-content: center;
       align-items: center;
+      overflow: hidden;
+    }
+    .chart-container canvas {
+      max-width: 100% !important;
+      max-height: 220px !important;
     }
 
     /* Root Cause Breakdown List */
@@ -308,6 +345,8 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
+      width: 100%;
+      max-width: 100%;
     }
     .cause-item {
       display: flex;
@@ -317,6 +356,9 @@
       border-radius: 8px;
       background: var(--navy-50);
       font-size: 0.83rem;
+      width: 100%;
+      max-width: 100%;
+      gap: 8px;
     }
     .cause-color-dot {
       width: 10px;
@@ -325,30 +367,33 @@
       display: inline-block;
       margin-right: 6px;
       vertical-align: middle;
+      flex-shrink: 0;
     }
 
     /* Responsive Media Queries */
     @media (max-width: 992px) {
       .dashboard-row {
-        grid-template-columns: 1fr;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
       }
     }
 
     @media (max-width: 768px) {
       .header-bar {
-        padding: 14px 14px;
+        padding: 12px 14px;
       }
       .header-container {
         flex-direction: column;
         align-items: stretch;
-        gap: 12px;
+        gap: 10px;
       }
       .header-title h1 {
-        font-size: 1.15rem;
+        font-size: 1.1rem;
         line-height: 1.35;
       }
       .header-title p {
-        font-size: 0.76rem;
+        font-size: 0.74rem;
       }
       .header-nav {
         display: grid;
@@ -361,7 +406,7 @@
       }
       .nav-btn {
         padding: 8px 10px;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         border-radius: 8px;
       }
       .container {
@@ -371,7 +416,7 @@
       .section-card {
         padding: 14px 12px;
         border-radius: 10px;
-        margin-bottom: 14px;
+        margin-bottom: 12px;
       }
       .section-header {
         flex-direction: column;
@@ -381,7 +426,7 @@
         padding-bottom: 8px;
       }
       .section-title {
-        font-size: 0.94rem;
+        font-size: 0.92rem;
         line-height: 1.35;
       }
       .mobile-swipe-hint {
@@ -389,54 +434,54 @@
       }
       th {
         padding: 8px 10px;
-        font-size: 0.78rem;
+        font-size: 0.76rem;
       }
       td {
         padding: 8px 10px;
-        font-size: 0.8rem;
+        font-size: 0.78rem;
       }
       .chart-container {
-        height: 210px;
+        height: 200px;
       }
     }
 
     @media (max-width: 640px) {
       .kpi-grid {
         grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-        margin-bottom: 14px;
+        gap: 8px;
+        margin-bottom: 12px;
       }
       .kpi-card {
-        padding: 12px 10px;
+        padding: 10px 10px;
         border-radius: 10px;
       }
       .kpi-card-header {
-        margin-bottom: 4px;
+        margin-bottom: 3px;
       }
       .kpi-title {
         font-size: 0.68rem;
         letter-spacing: 0.02em;
       }
       .kpi-icon {
-        width: 26px;
-        height: 26px;
-        font-size: 0.85rem;
+        width: 24px;
+        height: 24px;
+        font-size: 0.8rem;
         border-radius: 6px;
       }
       .kpi-val {
-        font-size: 1.3rem;
+        font-size: 1.25rem;
         margin-bottom: 2px;
       }
       .kpi-val span {
-        font-size: 0.72rem !important;
+        font-size: 0.7rem !important;
       }
       .kpi-sub {
-        font-size: 0.68rem;
+        font-size: 0.66rem;
         margin-top: 2px;
       }
       .kpi-sub .badge {
         padding: 2px 5px;
-        font-size: 0.66rem;
+        font-size: 0.65rem;
         white-space: normal;
         text-align: left;
       }
@@ -448,7 +493,7 @@
 
     @media (max-width: 360px) {
       .kpi-val {
-        font-size: 1.15rem;
+        font-size: 1.1rem;
       }
     }
   </style>
@@ -629,7 +674,7 @@
       <section class="section-card">
         <div class="section-header">
           <div class="section-title">
-            <span>📊 Root-Cause Phát Sinh</span>
+            <span>📊 Phân Tích Nguyên Nhân Phát Sinh</span>
           </div>
           <span style="font-size:0.8rem; font-weight:600; color:var(--text-muted);">2.850.000 VNĐ</span>
         </div>
