@@ -3,703 +3,167 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>COLE Logistics & AI - Cổng Tài Nguyên & Báo Cáo Thực Hành</title>
+  <title>COLE VN - Cổng Dự Án & Báo Cáo Doanh Nghiệp</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏢</text></svg>">
   <style>
     :root {
       --navy-950: #050e1d;
       --navy-900: #0a192f;
       --navy-800: #0f2744;
       --navy-700: #1b3a60;
-      --navy-600: #255285;
-      --navy-100: #e2e8f0;
       --navy-50: #f8fafc;
       --blue-accent: #2563eb;
-      --blue-light: #60a5fa;
-      --teal-accent: #06b6d4;
-      --emerald-green: #10b981;
+      --emerald: #10b981;
       --emerald-bg: #ecfdf5;
-      --amber-warning: #f59e0b;
-      --amber-bg: #fffbeb;
-      --purple-accent: #8b5cf6;
-      --purple-bg: #f5f3ff;
       --text-main: #0f172a;
       --text-muted: #64748b;
       --card-bg: #ffffff;
       --border-color: #e2e8f0;
       --shadow-sm: 0 1px 3px rgba(0,0,0,0.05);
-      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -1px rgba(0,0,0,0.04);
-      --shadow-hover: 0 12px 24px -4px rgba(15,39,68,0.12), 0 4px 8px -2px rgba(15,39,68,0.06);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08);
+      --shadow-hover: 0 14px 28px -4px rgba(15,39,68,0.12);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
-    body {
-      background-color: #f1f5f9;
-      color: var(--text-main);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Top Navigation */
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+    body { background-color: #f1f5f9; color: var(--text-main); line-height: 1.6; min-height: 100vh; display: flex; flex-direction: column; }
+    
     .navbar {
       background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 100%);
-      color: #ffffff;
-      padding: 16px 24px;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      position: sticky;
-      top: 0;
-      z-index: 100;
+      color: #fff; padding: 18px 24px; position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm);
     }
-    .navbar-container {
-      max-width: 1300px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      text-decoration: none;
-      color: #ffffff;
-    }
-    .brand-logo .logo-icon {
-      font-size: 1.6rem;
-      background: rgba(255,255,255,0.1);
-      width: 44px;
-      height: 44px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 10px;
-      border: 1px solid rgba(255,255,255,0.15);
-    }
-    .brand-info h1 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-    .brand-info p {
-      font-size: 0.78rem;
-      color: #94a3b8;
-    }
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .nav-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255,255,255,0.1);
-      color: #ffffff;
-      text-decoration: none;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      border: 1px solid rgba(255,255,255,0.15);
-      transition: all 0.2s;
-    }
-    .nav-btn:hover {
-      background: rgba(255,255,255,0.2);
-    }
+    .nav-container { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff; }
+    .brand-icon { font-size: 1.6rem; width: 44px; height: 44px; background: rgba(255,255,255,0.1); border-radius: 10px; display: flex; align-items: center; justify-content: center; }
+    .brand-text h1 { font-size: 1.2rem; font-weight: 700; }
+    .brand-text p { font-size: 0.78rem; color: #94a3b8; }
+    .nav-link { color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 14px; border-radius: 8px; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); }
+    .nav-link:hover { background: rgba(255,255,255,0.2); }
 
-    /* Hero Section */
-    .hero-section {
-      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 60%, var(--navy-700) 100%);
-      color: #ffffff;
-      padding: 48px 24px 40px;
-      text-align: center;
-      position: relative;
+    .hero {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #fff; padding: 50px 24px 45px; text-align: center;
     }
-    .hero-container {
-      max-width: 900px;
-      margin: 0 auto;
-    }
-    .hero-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(6, 182, 212, 0.15);
-      color: #38bdf8;
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 5px 14px;
-      border-radius: 9999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      margin-bottom: 16px;
-      letter-spacing: 0.03em;
-    }
-    .hero-title {
-      font-size: 2.1rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-      line-height: 1.25;
-    }
-    .hero-desc {
-      font-size: 1rem;
-      color: #cbd5e1;
-      margin-bottom: 24px;
-      line-height: 1.55;
-    }
+    .hero-container { max-width: 850px; margin: 0 auto; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(56, 189, 248, 0.15); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); padding: 5px 14px; border-radius: 9999px; font-size: 0.8rem; font-weight: 600; margin-bottom: 16px; }
+    .hero h2 { font-size: 2.2rem; font-weight: 800; margin-bottom: 12px; line-height: 1.25; }
+    .hero p { font-size: 1rem; color: #cbd5e1; line-height: 1.6; }
 
-    /* Stats Quick Counter */
-    .quick-stats {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 20px;
-      margin-top: 10px;
+    .main { max-width: 1200px; margin: -25px auto 40px; padding: 0 20px; flex: 1; width: 100%; position: relative; z-index: 20; }
+    
+    .section-title { font-size: 1.15rem; font-weight: 700; color: var(--navy-900); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    
+    .enterprise-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 24px; }
+    
+    .enterprise-card {
+      background: var(--card-bg); border-radius: 16px; border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md); overflow: hidden; transition: transform 0.2s, box-shadow 0.2s;
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 8px 18px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .stat-number {
-      font-weight: 800;
-      color: #38bdf8;
-      font-size: 1rem;
-    }
+    .enterprise-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+    .enterprise-card.featured { border: 2px solid #38bdf8; }
 
-    /* Main Content */
-    .main-container {
-      max-width: 1300px;
-      margin: -24px auto 40px;
-      padding: 0 20px;
-      position: relative;
-      z-index: 20;
-      flex: 1;
-      width: 100%;
+    .card-banner {
+      background: linear-gradient(135deg, #0a192f 0%, #1e3a60 100%);
+      color: #fff; padding: 22px; position: relative;
     }
+    .card-tag { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; background: rgba(56,189,248,0.2); color: #38bdf8; padding: 3px 8px; border-radius: 4px; display: inline-block; margin-bottom: 8px; }
+    .card-banner h3 { font-size: 1.35rem; font-weight: 800; margin-bottom: 4px; }
+    .card-banner p { font-size: 0.85rem; color: #cbd5e1; }
 
-    /* Filter & Search Bar */
-    .search-filter-card {
-      background: var(--card-bg);
-      border-radius: 14px;
-      padding: 18px 24px;
-      box-shadow: var(--shadow-md);
-      border: 1px solid var(--border-color);
-      margin-bottom: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .search-box {
-      flex: 1;
-      min-width: 260px;
-      position: relative;
-    }
-    .search-input {
-      width: 100%;
-      padding: 11px 16px 11px 40px;
-      border: 1.5px solid var(--border-color);
-      border-radius: 10px;
-      font-size: 0.92rem;
-      outline: none;
-      transition: all 0.2s;
-    }
-    .search-input:focus {
-      border-color: var(--blue-accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
-    }
-    .search-icon {
-      position: absolute;
-      left: 14px;
-      top: 50%;
-      transform: translateY(-50%);
-      color: var(--text-muted);
-      font-size: 1rem;
-    }
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .filter-pill {
-      background: #f1f5f9;
-      color: var(--text-muted);
-      border: 1px solid var(--border-color);
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-    .filter-pill:hover, .filter-pill.active {
-      background: var(--navy-900);
-      color: #ffffff;
-      border-color: var(--navy-900);
-    }
+    .card-body { padding: 20px 22px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .features-list { list-style: none; margin-bottom: 20px; display: flex; flex-direction: column; gap: 9px; font-size: 0.88rem; }
+    .features-list li { display: flex; align-items: flex-start; gap: 8px; }
+    .features-list li span.icon { color: var(--emerald); font-weight: bold; }
 
-    /* Cards Grid */
-    .cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(370px, 1fr));
-      gap: 22px;
-    }
-    @media (max-width: 480px) {
-      .cards-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .project-card {
-      background: var(--card-bg);
-      border-radius: 14px;
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-      overflow: hidden;
-      position: relative;
-    }
-    .project-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-hover);
-      border-color: #cbd5e1;
-    }
-
-    /* Hot highlight for active lab */
-    .project-card.featured {
-      border: 1.5px solid #38bdf8;
-    }
-    .featured-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-      color: #ffffff;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 6px;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .card-top {
-      padding: 22px 22px 14px;
-    }
-    .card-meta {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .category-tag {
-      font-size: 0.75rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding: 3px 8px;
-      border-radius: 5px;
-      background: #f1f5f9;
-      color: var(--navy-700);
-    }
-    .status-tag {
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 5px;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .status-live { background: var(--emerald-bg); color: var(--emerald-green); }
-    .status-ready { background: #e0f2fe; color: #0284c7; }
-    .status-upcoming { background: #f8fafc; color: #64748b; border: 1px dashed #cbd5e1; }
-
-    .card-title {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--navy-900);
-      margin-bottom: 8px;
-      line-height: 1.35;
-    }
-    .card-desc {
-      font-size: 0.87rem;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin-bottom: 16px;
-    }
-
-    /* Key stats block inside card */
-    .card-stats {
-      background: #f8fafc;
-      border: 1px solid var(--border-color);
-      border-radius: 10px;
-      padding: 10px 14px;
-      margin-bottom: 14px;
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.8rem;
-    }
-    .card-stats span strong {
-      color: var(--navy-900);
-    }
-
-    .card-bottom {
-      padding: 14px 22px 20px;
-      border-top: 1px solid var(--border-color);
-      background: #fafcff;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* Action Buttons */
+    .card-footer { padding: 14px 22px 20px; border-top: 1px solid var(--border-color); background: #fafcff; display: flex; gap: 10px; flex-wrap: wrap; }
+    
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      padding: 8px 16px;
-      border-radius: 8px;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 0.85rem; font-weight: 600; padding: 9px 16px; border-radius: 8px;
+      text-decoration: none; transition: all 0.2s; cursor: pointer;
     }
-    .btn-primary {
-      background: var(--navy-900);
-      color: #ffffff;
-      flex: 1;
-    }
-    .btn-primary:hover {
-      background: var(--navy-700);
-    }
-    .btn-secondary {
-      background: #ffffff;
-      color: var(--navy-800);
-      border: 1px solid var(--border-color);
-    }
-    .btn-secondary:hover {
-      background: #f1f5f9;
-      border-color: #cbd5e1;
-    }
-    .btn-disabled {
-      background: #e2e8f0;
-      color: #94a3b8;
-      cursor: not-allowed;
-      flex: 1;
-    }
+    .btn-primary { background: var(--navy-900); color: #fff; flex: 1; }
+    .btn-primary:hover { background: var(--navy-700); }
+    .btn-secondary { background: #fff; color: var(--navy-800); border: 1px solid var(--border-color); }
+    .btn-secondary:hover { background: #f1f5f9; }
+    .btn-outline { background: transparent; color: var(--navy-700); border: 1px dashed var(--border-color); width: 100%; }
 
-    /* Footer */
-    .footer {
-      background: #ffffff;
-      border-top: 1px solid var(--border-color);
-      padding: 30px 24px;
-      text-align: center;
-      margin-top: auto;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-    .footer a {
-      color: var(--blue-accent);
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    @media (max-width: 768px) {
-      .hero-title { font-size: 1.6rem; }
-      .search-filter-card { flex-direction: column; align-items: stretch; }
-    }
+    .footer { background: #fff; border-top: 1px solid var(--border-color); padding: 26px; text-align: center; margin-top: auto; font-size: 0.82rem; color: var(--text-muted); }
+    .footer a { color: var(--blue-accent); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
 
-  <!-- Top Navbar -->
   <header class="navbar">
-    <div class="navbar-container">
-      <a href="./" class="brand-logo">
-        <div class="logo-icon">🚛</div>
-        <div class="brand-info">
-          <h1>COLE LOGISTICS & AI PORTAL</h1>
-          <p>Kho Tài Nguyên & Trung Tâm Báo Cáo Thực Hành</p>
+    <div class="nav-container">
+      <a href="./" class="brand">
+        <div class="brand-icon">🏢</div>
+        <div class="brand-text">
+          <h1>COLE VN HUB</h1>
+          <p>Hệ Thống Báo Cáo & Dự Án Doanh Nghiệp</p>
         </div>
       </a>
-      <div class="nav-actions">
-        <a href="https://github.com/sunlight3d/ColeVN" target="_blank" class="nav-btn">
-          <span>🐙 GitHub Repo</span>
-        </a>
-      </div>
+      <a href="https://github.com/sunlight3d/ColeVN" target="_blank" class="nav-link">🐙 GitHub Repo</a>
     </div>
   </header>
 
-  <!-- Hero Section -->
-  <section class="hero-section">
+  <section class="hero">
     <div class="hero-container">
-      <div class="hero-pill">
-        <span>⚡ TRUNG TÂM BÁO CÁO & ĐIỀU HÀNH THỰC HÀNH</span>
-      </div>
-      <h2 class="hero-title">Khóa Học Ứng Dụng AI Trong Nghiệp Vụ Logistics</h2>
-      <p class="hero-desc">
-        Hệ sinh thái lưu trữ tập trung các Dashboard tương tác, bài thực hành kiểm toán cước 3 chiều, 
-        dữ liệu điều vận thời gian thực và kỹ năng tự động hóa trên Google Antigravity.
-      </p>
-
-      <div class="quick-stats">
-        <div class="stat-pill">
-          <span>Mô hình:</span>
-          <span class="stat-number">5 Bài Lab Thực Chiến</span>
-        </div>
-        <div class="stat-pill">
-          <span>Dữ liệu:</span>
-          <span class="stat-number">100% Case Study Thực Tế</span>
-        </div>
-        <div class="stat-pill">
-          <span>Công nghệ:</span>
-          <span class="stat-number">Antigravity AI & Python</span>
-        </div>
-        <div class="stat-pill">
-          <span>Định dạng:</span>
-          <span class="stat-number">Web Responsive & Excel</span>
-        </div>
-      </div>
+      <div class="hero-badge">🌐 TẬP HỢP TẤT CẢ DỰ ÁN & DOANH NGHIỆP</div>
+      <h2>Cổng Tra Cứu Dự Án & Báo Cáo Thực Hành</h2>
+      <p>Nền tảng lưu trữ tập trung các cổng chuyên đề, báo cáo điều hành và sản phẩm chuyển đổi số bằng AI cho từng doanh nghiệp đối tác.</p>
     </div>
   </section>
 
-  <!-- Main Projects Directory -->
-  <main class="main-container">
+  <main class="main">
+    <h3 class="section-title">📂 Danh Sách Doanh Nghiệp & Chuyên Đề:</h3>
 
-    <!-- Search & Filter Bar -->
-    <div class="search-filter-card">
-      <div class="search-box">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="searchInput" class="search-input" placeholder="Tìm kiếm bài lab, dashboard, từ khóa (VD: KPI, cước, Zalo, 50 chuyến)...">
-      </div>
-      <div class="filter-pills">
-        <button class="filter-pill active" data-filter="all">Tất cả</button>
-        <button class="filter-pill" data-filter="web">Dashboard Web</button>
-        <button class="filter-pill" data-filter="audit">Đối soát cước</button>
-        <button class="filter-pill" data-filter="excel">Dữ liệu & Excel</button>
-        <button class="filter-pill" data-filter="skill">Kỹ năng AI</button>
-      </div>
-    </div>
+    <div class="enterprise-grid">
 
-    <!-- Cards Grid -->
-    <div class="cards-grid" id="projectsGrid">
-
-      <!-- ITEM 1: LAB 2 (LIVE) -->
-      <article class="project-card featured" data-category="web">
-        <span class="featured-badge">🔥 Đang Chạy Live</span>
-        <div class="card-top">
-          <div class="card-meta">
-            <span class="category-tag">Dashboard Web</span>
-            <span class="status-tag status-live">● Sẵn sàng xem</span>
-          </div>
-          <h3 class="card-title">Lab 2: Dashboard Điều Phối & Phân Tích KPI Vận Tải Tuần 47</h3>
-          <p class="card-desc">
-            Báo cáo tổng hợp đa chiều 25 chuyến xe theo 3 tuyến huyết mạch, theo dõi 3 KPI cốt lõi (Fill Rate 85.2%, TAT 6.48h, OTD 92%), biểu đồ Root-cause chi phí và danh sách Debit Note thu hồi.
-          </p>
-          <div class="card-stats">
-            <span>📦 <strong>25</strong> chuyến</span>
-            <span>💰 <strong>112.1M</strong> cước</span>
-            <span>🎯 <strong>92.0%</strong> OTD</span>
-          </div>
+      <!-- ENTERPRISE 1: THẮNG LỢI LOGISTICS -->
+      <article class="enterprise-card featured">
+        <div class="card-banner">
+          <span class="card-tag">Chuyên Đề Doanh Nghiệp • Đang Hoạt Động</span>
+          <h3>🚛 Thắng Lợi Logistics</h3>
+          <p>Dự án ứng dụng AI trong nghiệp vụ Điều vận, Đối soát cước 3 chiều & Kiểm toán chi phí vận tải.</p>
         </div>
-        <div class="card-bottom">
-          <a href="./lab2/" class="btn btn-primary">🚀 Mở Dashboard Web</a>
-          <a href="./lab2/Lab2_BaoCao_KPI_Tuan47.xlsx" download class="btn btn-secondary">📥 Tải Excel</a>
+        <div class="card-body">
+          <ul class="features-list">
+            <li><span class="icon">✓</span> <span><strong>Lab 2:</strong> Dashboard Điều Phối & KPI Tuần 47 (Live Web)</span></li>
+            <li><span class="icon">✓</span> <span><strong>Lab 1:</strong> Chuẩn hóa tin nhắn Zalo & Master Sheet</span></li>
+            <li><span class="icon">✓</span> <span><strong>Lab 3 & 4:</strong> Đối soát 3-Way Matching & Bắt 11 bẫy ẩn trên 50 chuyến</span></li>
+            <li><span class="icon">✓</span> <span><strong>Kỹ năng AI:</strong> Chuẩn hóa tiêu đề Excel & Auto Height</span></li>
+          </ul>
+        </div>
+        <div class="card-footer">
+          <a href="./ThangLoiLogistics/" class="btn btn-primary">🚀 Mở Cổng Thắng Lợi Logistics</a>
+          <a href="./ThangLoiLogistics/lab2/" class="btn btn-secondary">📊 Xem Lab 2 Dashboard</a>
         </div>
       </article>
 
-      <!-- ITEM 2: LAB 1 (MASTER SHEET READY) -->
-      <article class="project-card" data-category="excel">
-        <div class="card-top">
-          <div class="card-meta">
-            <span class="category-tag">Điều Vận & Master Sheet</span>
-            <span class="status-tag status-ready">● File Excel Hoàn chỉnh</span>
-          </div>
-          <h3 class="card-title">Lab 1: Chuẩn Hóa Tin Nhắn Zalo & Hoàn Thiện Master Sheet</h3>
-          <p class="card-desc">
-            Trợ lý điều vận AI đọc ảnh chụp nhóm Zalo và log chat cả ngày, phát hiện chuyến Spot trip ĐV-2704 bị bỏ sót, tự động điền các ô thiếu dữ liệu và bóc tách 3 dòng tiền phát sinh.
-          </p>
-          <div class="card-stats">
-            <span>🚗 <strong>7</strong> chuyến xe</span>
-            <span>⚠️ <strong>1.4M</strong> phát sinh</span>
-            <span>⚡ <strong>1</strong> Spot trip</span>
-          </div>
+      <!-- PLACEHOLDER FOR NEXT ENTERPRISES / CLIENTS -->
+      <article class="enterprise-card" style="opacity: 0.75; border-style: dashed;">
+        <div class="card-banner" style="background: linear-gradient(135deg, #334155 0%, #475569 100%);">
+          <span class="card-tag" style="background: rgba(255,255,255,0.2); color:#fff;">Sắp Bổ Sung</span>
+          <h3>🏢 Doanh Nghiệp Tiếp Theo</h3>
+          <p>Không gian lưu trữ dự án và báo cáo thực hành tiếp theo của COLE VN.</p>
         </div>
-        <div class="card-bottom">
-          <a href="./assets/Lab1_Trucking_Master_Sheet_HoanChinh.xlsx" download class="btn btn-primary">📥 Tải Master Sheet (.xlsx)</a>
+        <div class="card-body">
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:16px;">
+            Repo được thiết kế cấu trúc module con độc lập, cho phép bổ sung không giới hạn các thư mục doanh nghiệp mới (ví dụ <code>ColeVN/DoanhNghiepB/</code>) bất cứ lúc nào.
+          </p>
+        </div>
+        <div class="card-footer">
+          <button class="btn btn-outline" disabled>⏳ Chuẩn bị mở rộng</button>
         </div>
       </article>
-
-      <!-- ITEM 3: SKILL (TOOL DOWNLOAD) -->
-      <article class="project-card" data-category="skill">
-        <div class="card-top">
-          <div class="card-meta">
-            <span class="category-tag">Kỹ Năng Antigravity</span>
-            <span class="status-tag status-ready">● Đã đóng gói ZIP</span>
-          </div>
-          <h3 class="card-title">Kỹ Năng: Chuẩn Hóa Tiêu Đề Excel & Auto Height / Wrap</h3>
-          <p class="card-desc">
-            Skill <code>thangloi-logistics-chuan-hoa-excel-header</code> tự động đổi snake_case sang tiếng Việt có dấu cách (Bien_So_Xe → Biển số xe), bật Wrap Text và mở khóa Auto Row Height.
-          </p>
-          <div class="card-stats">
-            <span>📚 <strong>100+</strong> từ điển Logistics</span>
-            <span>⚡ <strong>1 Click</strong> thực thi</span>
-          </div>
-        </div>
-        <div class="card-bottom">
-          <a href="./assets/thangloi-logistics-chuan-hoa-excel-header.zip" download class="btn btn-primary">📥 Tải Kỹ Năng (.zip)</a>
-        </div>
-      </article>
-
-      <!-- ITEM 4: LAB 3 (UPCOMING) -->
-      <article class="project-card" data-category="audit">
-        <div class="card-top">
-          <div class="card-meta">
-            <span class="category-tag">Đối Soát Cước</span>
-            <span class="status-tag status-upcoming">○ Bài thực hành 3</span>
-          </div>
-          <h3 class="card-title">Lab 3: Đối Soát Cước 3 Chiều (3-Way Matching) Tự Động</h3>
-          <p class="card-desc">
-            Đối chiếu chéo Hợp đồng ↔ Bảng kê nhà xe ↔ Nhật ký GPS & POD, bắt 3 chuyến sai lệch kinh điển (TRK-1021, TRK-1028, TRK-1035), cài đặt công thức VLOOKUP & Conditional Formatting đỏ.
-          </p>
-          <div class="card-stats">
-            <span>🔒 <strong>3</strong> Chốt chặn</span>
-            <span>💵 <strong>+4.5M</strong> Tiết kiệm</span>
-          </div>
-        </div>
-        <div class="card-bottom">
-          <button class="btn btn-disabled">⏳ Đang chuẩn bị cập nhật</button>
-        </div>
-      </article>
-
-      <!-- ITEM 5: LAB 4 (UPCOMING) -->
-      <article class="project-card" data-category="audit">
-        <div class="card-top">
-          <div class="card-meta">
-            <span class="category-tag">Kiểm Toán Chi Phí</span>
-            <span class="status-tag status-upcoming">○ Bài thực hành 4</span>
-          </div>
-          <h3 class="card-title">Lab 4: Thực Chiến Săn Tìm 3 Bẫy Ẩn Trên 50 Chuyến Xe</h3>
-          <p class="card-desc">
-            Thử thách kiểm toán tốc độ cao: Viết script Python quét 100% dữ liệu 50 dòng, lật tẩy 11 dòng bẫy ẩn (khống giá, trùng chuyến, vé BOT/neo xe ảo), cứu vãn 20.150.000 VNĐ cho công ty.
-          </p>
-          <div class="card-stats">
-            <span>🔎 <strong>50</strong> Chuyến kiểm toán</span>
-            <span>🎯 <strong>11</strong> Dòng bẫy ẩn</span>
-            <span>🛡️ <strong>20.15M</strong> Thu hồi</span>
-          </div>
-        </div>
-        <div class="card-bottom">
-          <button class="btn btn-disabled">⏳ Đang chuẩn bị cập nhật</button>
-        </div>
-      </article>
-
-      <!-- ITEM 6: LAB 5 (UPCOMING) -->
-      <article class="project-card" data-category="audit">
-        <div class="card-top">
-          <div class="card-meta">
-            <span class="category-tag">Xử Lý Tranh Chấp</span>
-            <span class="status-tag status-upcoming">○ Bài thực hành 5</span>
-          </div>
-          <h3 class="card-title">Lab 5: Nghệ Thuật Từ Chối Data-Driven & Công Văn Giảm Trừ</h3>
-          <p class="card-desc">
-            Áp dụng SOP-AP-03 xử lý email áp lực từ nhà xe đòi ngưng cấp xe: thanh toán ngay phần hợp lệ giữ quan hệ, từ chối phần khống bằng văn bản đối chiếu dữ liệu và xuất Debit Note khách hàng.
-          </p>
-          <div class="card-stats">
-            <span>🤝 <strong>Win-Win</strong> Đối tác</span>
-            <span>📄 <strong>Word / DOCX</strong> Công văn</span>
-          </div>
-        </div>
-        <div class="card-bottom">
-          <button class="btn btn-disabled">⏳ Đang chuẩn bị cập nhật</button>
-        </div>
-      </article>
-
-      <!-- THÊM DỰ ÁN MỚI TẠI ĐÂY (CHỈ CẦN THÊM THẺ ARTICLE TƯƠNG TỰ) -->
 
     </div>
-
   </main>
 
-  <!-- Footer -->
   <footer class="footer">
-    <div style="max-width:1300px; margin:0 auto;">
-      <p style="font-weight:600; color:var(--navy-900); margin-bottom:4px;">
-        COLE Logistics & AI Academy • Khóa Học Ứng Dụng AI Trong Nghiệp Vụ Logistics
-      </p>
-      <p style="margin-bottom:8px;">
-        Giảng viên: <strong>Thầy Nguyễn Đức Hoàng</strong> • Thiết kế & Tự động hóa với Google Antigravity
-      </p>
-      <p style="font-size:0.78rem;">
-        Kho lưu trữ chính thức: <a href="https://github.com/sunlight3d/ColeVN" target="_blank">github.com/sunlight3d/ColeVN</a>
-      </p>
-    </div>
+    <p style="font-weight:600; color:var(--navy-900); margin-bottom:4px;">COLE VN • Khóa Học Ứng Dụng AI Trong Nghiệp Vụ Logistics</p>
+    <p>Giảng viên: <strong>Thầy Nguyễn Đức Hoàng</strong> • Kho lưu trữ: <a href="https://github.com/sunlight3d/ColeVN" target="_blank">github.com/sunlight3d/ColeVN</a></p>
   </footer>
 
-  <!-- Search & Filter Logic -->
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      const searchInput = document.getElementById("searchInput");
-      const filterButtons = document.querySelectorAll(".filter-pill");
-      const cards = document.querySelectorAll(".project-card");
-
-      let currentCategory = "all";
-      let currentQuery = "";
-
-      function filterCards() {
-        cards.forEach(card => {
-          const category = card.getAttribute("data-category");
-          const title = card.querySelector(".card-title").textContent.toLowerCase();
-          const desc = card.querySelector(".card-desc").textContent.toLowerCase();
-
-          const matchesCategory = (currentCategory === "all") || (category === currentCategory);
-          const matchesQuery = !currentQuery || title.includes(currentQuery) || desc.includes(currentQuery);
-
-          if (matchesCategory && matchesQuery) {
-            card.style.display = "flex";
-          } else {
-            card.style.display = "none";
-          }
-        });
-      }
-
-      // Filter pills click
-      filterButtons.forEach(btn => {
-        btn.addEventListener("click", function() {
-          filterButtons.forEach(b => b.classList.remove("active"));
-          this.classList.add("active");
-          currentCategory = this.getAttribute("data-filter");
-          filterCards();
-        });
-      });
-
-      // Search input typing
-      searchInput.addEventListener("input", function(e) {
-        currentQuery = e.target.value.toLowerCase().trim();
-        filterCards();
-      });
-    });
-  </script>
 </body>
 </html>
